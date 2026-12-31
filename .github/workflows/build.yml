@@ -15,8 +15,8 @@ jobs:
       - name: Install Android SDK packages
         run: |
           SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
-          yes | "$SDKMANAGER" --licenses > /dev/null 2>&1 || true
-          "$SDKMANAGER" "platforms;android-37" "build-tools;36.0.0"
+          yes | "$SDKMANAGER" --channel=3 --licenses > /dev/null 2>&1 || true
+          "$SDKMANAGER" --channel=3 "platforms;android-37" "build-tools;36.0.0"
       - name: Configure signing
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
