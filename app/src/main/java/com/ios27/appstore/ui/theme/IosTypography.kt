@@ -21,10 +21,8 @@ import java.util.concurrent.ConcurrentHashMap
  *
  * On Android 10+ (API 29+), every weight (`Normal`, `Medium`, `SemiBold`, `Bold`)
  * builds and caches a single [Typeface] via [Typeface.CustomFallbackBuilder] using:
- * 1. Primary: `R.font.sf_pro` with explicit `'wght'` variation axis and weight.
- * 2. Custom fallback: `R.font.sf_arabic` with matching `'wght'` variation axis and weight,
- *    so mixed Latin + Arabic text renders natively on the same line at every weight.
- * 3. System fallback: `"sans-serif"` for CJK (Japanese, Korean, Simplified Chinese) and symbols.
+ * 1. Primary: `R.font.sf_arabic` with explicit `'wght'` variation axis and weight.
+ * 2. System fallback: `"sans-serif"` for CJK (Japanese, Korean, Simplified Chinese) and symbols.
  *
  * On API < 29 and in pure JVM unit tests (where `Build.VERSION.SDK_INT == 0`), this safely
  * resolves to [FontFamily.SansSerif].
@@ -95,12 +93,6 @@ private object IosCompositeTypefaceFactory {
     fun create(context: Context, weight: Int): Typeface? {
         return try {
             val resources = context.resources
-            val sfProFont = AndroidPlatformFont.Builder("sans-serif")
-                .setWeight(weight)
-                .setSlant(AndroidPlatformFontStyle.FONT_SLANT_UPRIGHT)
-                .build()
-            val sfProFamily = AndroidPlatformFontFamily.Builder(sfProFont).build()
-
             val sfArabicFont = AndroidPlatformFont.Builder(resources, R.font.sf_arabic)
                 .setWeight(weight)
                 .setSlant(AndroidPlatformFontStyle.FONT_SLANT_UPRIGHT)
@@ -108,8 +100,7 @@ private object IosCompositeTypefaceFactory {
                 .build()
             val sfArabicFamily = AndroidPlatformFontFamily.Builder(sfArabicFont).build()
 
-            Typeface.CustomFallbackBuilder(sfProFamily)
-                .addCustomFallback(sfArabicFamily)
+            Typeface.CustomFallbackBuilder(sfArabicFamily)
                 .setSystemFallback("sans-serif")
                 .build()
         } catch (_: Throwable) {
