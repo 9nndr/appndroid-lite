@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     // AGP 9 supplies Kotlin support directly; the Kotlin Android plugin is
@@ -43,7 +45,7 @@ android {
         create("release") {
             val propsFile = rootProject.file("keystore.properties")
             if (propsFile.exists()) {
-                val props = java.util.Properties().apply {
+                val props = Properties().apply {
                     propsFile.inputStream().use { load(it) }
                 }
                 storeFile = rootProject.file(props.getProperty("storeFile"))
